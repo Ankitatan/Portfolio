@@ -53,24 +53,47 @@
       color: var(--paper); padding: 9px 12px; cursor: pointer;
     }
     .hero {
-      min-height: 650px; display: grid; place-items: center; text-align: center;
-      padding: 100px 20px 90px; position: relative; overflow: hidden;
-      background:
-        radial-gradient(ellipse at 50% 45%, rgba(132,103,61,.19), transparent 43%),
-        linear-gradient(180deg, #151411 0%, #10100f 100%);
+    min-height: 420px;
+    display: grid;
+    grid-template-columns: 46% 54%;
+    background: #090806;
+    overflow: hidden;
+    border-bottom: 1px solid #c9a66b;
+}
+
+.hero-art {
+    min-height: 420px;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-art img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+}
+
+@media (max-width: 640px) {
+    .hero {
+        grid-template-columns: 1fr;
     }
-    .hero::before, .hero::after {
-      content: ""; position: absolute; width: 360px; height: 520px;
-      border: 1px solid rgba(198,165,107,.12); border-radius: 50%;
-      transform: rotate(35deg); pointer-events: none;
+
+    .hero-art {
+        min-height: 300px;
+        grid-row: 1;
     }
-    .hero::before { left: -210px; top: 50px; }
-    .hero::after { right: -210px; bottom: -40px; }
-    .hero-inner { max-width: 850px; position: relative; z-index: 1; }
-    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .28em; font-size: 10px; font-weight: 700; }
-    h1 { font: 400 clamp(54px, 10vw, 112px)/.95 var(--serif); letter-spacing: .055em; margin: 24px 0; }
-    .hero-subtitle { color: #d0c8bb; font: 400 clamp(18px, 2.4vw, 25px)/1.4 var(--serif); }
-    .hero-copy { max-width: 600px; margin: 22px auto 32px; color: var(--muted); font-size: 13px; }
+
+    .hero-art img {
+        min-height: 300px;
+    }
+
+    .hero-copy {
+        grid-row: 2;
+    }
+}
     .gold-button {
       display: inline-flex; align-items: center; gap: 12px; padding: 13px 21px;
       background: var(--gold); color: #17140f; text-decoration: none;
