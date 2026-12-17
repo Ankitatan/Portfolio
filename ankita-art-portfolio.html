@@ -133,10 +133,13 @@
     position: fixed;
     inset: 0;
     z-index: 9999;
-    background: rgba(0, 0, 0, 0.92);
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background: rgba(0, 0, 0, 0.97);
     align-items: center;
     justify-content: center;
-    padding: 20px;
+    padding: 0;
 }
 
 .artwork-modal.active {
@@ -144,18 +147,19 @@
 }
 
 .artwork-modal-content {
-    width: 75vw;
-    height: 75vh;
-    max-width: 1200px;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
     background: #090806;
-    border: 1px solid var(--gold);
-    border-radius: 10px;
+    border: 0;
+    border-radius: 0;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 35px;
-    box-shadow: 0 0 35px rgba(212, 175, 55, 0.18);
+    padding: 58px 4vw 28px;
+    box-shadow: none;
 }
 
 .artwork-modal-content img {
@@ -188,9 +192,10 @@
 
 @media (max-width: 768px) {
     .artwork-modal-content {
-        width: 95vw;
-        height: 75vh;
-        padding: 25px 12px;
+        width: 100vw;
+        height: 100vh;
+        height: 100dvh;
+        padding: 58px 12px 20px;
     }
 }
     .art-meta h2{font:500 22px/1.15 var(--serif);letter-spacing:.08em;color:var(--ivory)}
@@ -263,7 +268,7 @@
           <p>Resin & crystal mixed media · Dimensions on enquiry</p>
 
           <a href="#" class="view-artwork"
-             onclick="openArtwork(event, 'assets/artwork/1.jpg', 'Resin Geode Art')">
+             onclick="openArtwork(event, 'assets/artwork/artwork-01.jpg', 'Resin Geode Art')">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -273,14 +278,20 @@
             <img src="assets/artwork/artwork-02.jpg" alt="Radha and Krishna in vibrant Indian folk-inspired ornamental detailing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="missing"><i class="fa-regular fa-image"></i><strong>Artwork photograph coming soon</strong><small>assets/artwork/artwork-02.jpg</small></div>
           </div>
-          <div class="art-meta"><h2>Eternal Divine Love</h2><p>Indian folk-figurative artwork · Medium & dimensions to be confirmed</p><a href="#contact">View Artwork <i class="fa-solid fa-arrow-right"></i></a></div>
+          <div class="art-meta"><h2>Eternal Divine Love</h2><p>Indian folk-figurative artwork · Medium & dimensions to be confirmed</p><a href="#" class="view-artwork"
+             onclick="openArtwork(event, 'assets/artwork/artwork-02.jpg', 'Eternal Divine Love')">
+              View Artwork <i class="fa-solid fa-arrow-right"></i>
+          </a></div>
         </article>
         <article class="art-card">
           <div class="art-img">
             <img src="assets/artwork/artwork-03.jpg" alt="Selected original artwork by ANKITA TANEJA" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="missing"><i class="fa-regular fa-image"></i><strong>Artwork photograph coming soon</strong><small>assets/artwork/artwork-03.jpg</small></div>
           </div>
-          <div class="art-meta"><h2>Golden Whispers</h2><p>Original artwork · Details to be added</p><a href="#contact">View Artwork <i class="fa-solid fa-arrow-right"></i></a></div>
+          <div class="art-meta"><h2>Golden Whispers</h2><p>Original artwork · Details to be added</p><a href="#" class="view-artwork"
+             onclick="openArtwork(event, 'assets/artwork/artwork-03.jpg', 'Golden Whispers')">
+              View Artwork <i class="fa-solid fa-arrow-right"></i>
+          </a></div>
         </article>
       </div>
     </section>
