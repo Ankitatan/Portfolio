@@ -155,11 +155,21 @@
     border: 0;
     border-radius: 0;
     position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(320px, 0.85fr);
+    align-items: stretch;
+    padding: 0;
+    box-shadow: none;
+}
+
+.artwork-modal-image-panel {
+    min-width: 0;
+    min-height: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 58px 4vw 28px;
-    box-shadow: none;
+    padding: 58px 3vw 34px;
+    background: #050505;
 }
 
 .artwork-modal-content img {
@@ -171,12 +181,44 @@
     display: block;
 }
 
-.artwork-modal-title {
-    position: absolute;
-    top: 12px;
-    left: 20px;
+.artwork-modal-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 72px clamp(24px, 4vw, 64px);
+    border-left: 1px solid rgba(190, 151, 91, .35);
+    color: #eee5d8;
+    text-align: left;
+}
+
+.artwork-modal-kicker {
     color: var(--gold);
-    font-size: 15px;
+    font: 12px/1.4 sans-serif;
+    letter-spacing: .22em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.artwork-modal-info h2 {
+    color: var(--ivory);
+    font: 500 clamp(28px, 3vw, 48px)/1.12 var(--serif);
+    margin: 0 0 24px;
+}
+
+.artwork-modal-info .artwork-medium {
+    color: var(--gold2);
+    font: 19px/1.5 var(--serif);
+    margin: 0 0 14px;
+}
+
+.artwork-modal-info .artwork-details {
+    color: #cfc3b2;
+    font: 16px/1.7 var(--serif);
+    margin: 0;
+}
+
+.artwork-modal-title {
+    display: none;
 }
 
 .artwork-modal-close {
@@ -192,10 +234,29 @@
 
 @media (max-width: 768px) {
     .artwork-modal-content {
-        width: 100vw;
-        height: 100vh;
-        height: 100dvh;
-        padding: 58px 12px 20px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1.2fr) auto;
+        overflow-y: auto;
+    }
+    .artwork-modal-image-panel {
+        min-height: 0;
+        padding: 62px 16px 18px;
+    }
+    .artwork-modal-info {
+        padding: 22px 24px 30px;
+        border-left: 0;
+        border-top: 1px solid rgba(190, 151, 91, .35);
+    }
+    .artwork-modal-info h2 {
+        font-size: 29px;
+        margin-bottom: 12px;
+    }
+    .artwork-modal-info .artwork-medium {
+        font-size: 17px;
+        margin-bottom: 6px;
+    }
+    .artwork-modal-info .artwork-details {
+        font-size: 14px;
     }
 }
     .art-meta h2{font:500 22px/1.15 var(--serif);letter-spacing:.08em;color:var(--ivory)}
@@ -267,7 +328,7 @@
           <h2>Resin Geode Art</h2>
           <p>Resin & crystal mixed media · Dimensions on enquiry</p>
 
-          <a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-01.jpg" data-artwork-title="Resin Geode Art">
+          <a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-01.jpg" data-artwork-title="Resin Geode Art" data-artwork-medium="Resin &amp; crystal mixed media" data-artwork-details="Dimensions on enquiry">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -277,7 +338,7 @@
             <img src="assets/artwork/artwork-02.jpg" alt="Radha and Krishna in vibrant Indian folk-inspired ornamental detailing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="missing"><i class="fa-regular fa-image"></i><strong>Artwork photograph coming soon</strong><small>assets/artwork/artwork-02.jpg</small></div>
           </div>
-          <div class="art-meta"><h2>Eternal Divine Love</h2><p>Indian folk-figurative artwork · Medium & dimensions to be confirmed</p><a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-02.jpg" data-artwork-title="Eternal Divine Love">
+          <div class="art-meta"><h2>Eternal Divine Love</h2><p>Indian folk-figurative artwork · Medium & dimensions to be confirmed</p><a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-02.jpg" data-artwork-title="Eternal Divine Love" data-artwork-medium="Indian folk-figurative artwork" data-artwork-details="Medium &amp; dimensions to be confirmed">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a></div>
         </article>
@@ -286,7 +347,7 @@
             <img src="assets/artwork/artwork-03.jpg" alt="Selected original artwork by ANKITA TANEJA" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="missing"><i class="fa-regular fa-image"></i><strong>Artwork photograph coming soon</strong><small>assets/artwork/artwork-03.jpg</small></div>
           </div>
-          <div class="art-meta"><h2>Golden Whispers</h2><p>Original artwork · Details to be added</p><a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-03.jpg" data-artwork-title="Golden Whispers">
+          <div class="art-meta"><h2>Golden Whispers</h2><p>Original artwork · Details to be added</p><a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-03.jpg" data-artwork-title="Golden Whispers" data-artwork-medium="Original artwork" data-artwork-details="Details to be added">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a></div>
         </article>
@@ -340,17 +401,22 @@
 
     <div class="artwork-modal-content">
 
-        <span class="artwork-modal-title" id="artworkTitle">
-            Resin Geode Art
-        </span>
-
         <button class="artwork-modal-close"
                 onclick="closeArtwork()"
-                aria-label="Close popup">
+                aria-label="Close artwork viewer">
             &times;
         </button>
 
-        <img id="popupArtwork" src="" alt="Artwork Preview">
+        <div class="artwork-modal-image-panel">
+            <img id="popupArtwork" src="" alt="Artwork Preview">
+        </div>
+
+        <aside class="artwork-modal-info">
+            <div class="artwork-modal-kicker">Original Artwork</div>
+            <h2 id="artworkInfoTitle">Resin Geode Art</h2>
+            <p class="artwork-medium" id="artworkMedium"></p>
+            <p class="artwork-details" id="artworkDetails"></p>
+        </aside>
 
     </div>
 </div>
@@ -364,7 +430,10 @@ function showArtwork(image, title) {
     };
     preview.src = image;
     preview.alt = title;
-    document.getElementById("artworkTitle").textContent = title;
+    document.getElementById("artworkInfoTitle").textContent = title;
+    const activeLink = document.querySelector('[data-artwork-src="' + image + '"]');
+    document.getElementById("artworkMedium").textContent = activeLink ? activeLink.dataset.artworkMedium : "";
+    document.getElementById("artworkDetails").textContent = activeLink ? activeLink.dataset.artworkDetails : "";
 
     modal.classList.add("active");
     document.body.style.overflow = "hidden";
