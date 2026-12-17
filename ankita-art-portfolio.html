@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ANKITA TANEJA — independent fine art portfolio featuring original figurative, abstract and ornamental mixed-media practice.">
+  <meta name="theme-color" content="#10100f">
+  <title>ANKITA TANEJA | Fine Art Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --ink: #10100f;
+      --panel: #191816;
+      --panel-2: #211f1b;
+      --paper: #f0ece3;
+      --muted: #aaa397;
+      --gold: #c6a56b;
+      --line: rgba(198,165,107,.28);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--ink); color: var(--paper); font-family: var(--sans);
+      line-height: 1.7; overflow-x: hidden;
+    }
+    a { color: inherit; }
+    .art-topline { height: 3px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .art-header {
+      position: sticky; top: 0; z-index: 20; background: rgba(16,16,15,.94);
+      backdrop-filter: blur(14px); border-bottom: 1px solid var(--line);
+    }
+    .art-nav {
+      width: min(1240px, 90%); min-height: 76px; margin: auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
+    .brand strong { font: 600 25px var(--serif); letter-spacing: .12em; }
+    .brand span { color: var(--gold); font-size: 9px; letter-spacing: .25em; margin-top: 6px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a {
+      text-decoration: none; color: #d5cfc4; font-size: 11px; letter-spacing: .12em;
+      text-transform: uppercase; transition: color .2s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links .back-link { color: var(--gold); }
+    .menu-toggle {
+      display: none; border: 1px solid var(--line); background: transparent;
+      color: var(--paper); padding: 9px 12px; cursor: pointer;
+    }
+    .hero {
+      min-height: 650px; display: grid; place-items: center; text-align: center;
+      padding: 100px 20px 90px; position: relative; overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(132,103,61,.19), transparent 43%),
+        linear-gradient(180deg, #151411 0%, #10100f 100%);
+    }
+    .hero::before, .hero::after {
+      content: ""; position: absolute; width: 360px; height: 520px;
+      border: 1px solid rgba(198,165,107,.12); border-radius: 50%;
+      transform: rotate(35deg); pointer-events: none;
+    }
+    .hero::before { left: -210px; top: 50px; }
+    .hero::after { right: -210px; bottom: -40px; }
+    .hero-inner { max-width: 850px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .28em; font-size: 10px; font-weight: 700; }
+    h1 { font: 400 clamp(54px, 10vw, 112px)/.95 var(--serif); letter-spacing: .055em; margin: 24px 0; }
+    .hero-subtitle { color: #d0c8bb; font: 400 clamp(18px, 2.4vw, 25px)/1.4 var(--serif); }
+    .hero-copy { max-width: 600px; margin: 22px auto 32px; color: var(--muted); font-size: 13px; }
+    .gold-button {
+      display: inline-flex; align-items: center; gap: 12px; padding: 13px 21px;
+      background: var(--gold); color: #17140f; text-decoration: none;
+      text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .gold-button:hover { background: #dfc28d; transform: translateY(-2px); }
+    .section { width: min(1120px, 88%); margin: auto; padding: 100px 0; }
+    .section-heading { text-align: center; margin-bottom: 48px; }
+    .section-heading h2 { font: 500 clamp(38px, 5vw, 58px)/1.1 var(--serif); margin-top: 12px; }
+    .section-heading p { color: var(--muted); font-size: 12px; margin: 12px auto 0; max-width: 590px; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 70px; align-items: center; }
+    .about-emblem {
+      min-height: 330px; display: grid; place-items: center; text-align: center;
+      border: 1px solid var(--line);
+      background: radial-gradient(circle, rgba(198,165,107,.16), transparent 58%), var(--panel);
+      color: var(--gold); font: 500 32px var(--serif); letter-spacing: .1em;
+    }
+    .about-emblem small { display: block; font: 9px var(--sans); letter-spacing: .22em; color: var(--muted); margin-top: 10px; }
+    .about-copy h3 { font: 500 34px/1.15 var(--serif); margin-bottom: 18px; }
+    .about-copy p { color: #bdb6aa; font-size: 13px; margin-bottom: 14px; }
+    .practice-tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .practice-tags span { border: 1px solid var(--line); color: #d4c4a5; padding: 7px 11px; font-size: 10px; letter-spacing: .06em; }
+    .gallery-section { background: #151411; border-top: 1px solid rgba(198,165,107,.12); border-bottom: 1px solid rgba(198,165,107,.12); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .art-card { background: var(--panel); border: 1px solid rgba(198,165,107,.18); }
+    .art-image {
+      aspect-ratio: 4 / 5; position: relative; overflow: hidden;
+      display: grid; place-items: center; text-align: center; padding: 20px;
+      background:
+        radial-gradient(ellipse at 50% 40%, rgba(198,165,107,.12), transparent 58%),
+        repeating-linear-gradient(135deg, #211f1b 0 18px, #1b1916 18px 19px);
+    }
+    .art-image img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; }
+    .art-placeholder { position: relative; z-index: 1; color: #c2a875; }
+    .art-placeholder i { font-size: 25px; margin-bottom: 12px; }
+    .art-placeholder strong { display: block; font: 500 22px var(--serif); }
+    .art-placeholder small { display: block; margin-top: 7px; color: #a69b88; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .art-caption { padding: 17px 18px 19px; }
+    .art-caption h3 { font: 500 23px var(--serif); }
+    .art-caption p { color: var(--muted); font-size: 10px; margin-top: 4px; letter-spacing: .04em; }
+    .practice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .practice-item { border-top: 1px solid var(--gold); padding: 18px 4px; }
+    .practice-item i { color: var(--gold); font-size: 17px; }
+    .practice-item h3 { font: 500 22px var(--serif); margin: 12px 0 5px; }
+    .practice-item p { color: var(--muted); font-size: 11px; }
+    .contact-panel {
+      text-align: center; padding: 65px 24px; border: 1px solid var(--line);
+      background: radial-gradient(ellipse at center, rgba(198,165,107,.12), transparent 65%), var(--panel);
+    }
+    .contact-panel h2 { font: 500 clamp(38px, 5vw, 58px) var(--serif); margin: 12px 0; }
+    .contact-panel p { color: var(--muted); font-size: 12px; margin: 0 auto 24px; max-width: 570px; }
+    .contact-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .outline-button {
+      display: inline-flex; gap: 9px; align-items: center; padding: 12px 17px;
+      border: 1px solid var(--line); color: var(--paper); text-decoration: none;
+      font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .outline-button:hover { border-color: var(--gold); color: var(--gold); }
+    footer { border-top: 1px solid var(--line); padding: 24px 6%; text-align: center; color: #827b70; font-size: 10px; letter-spacing: .08em; }
+    @media (max-width: 800px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 76px; left: 0; right: 0;
+        background: #151411; padding: 20px 6%; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: flex-start; gap: 18px;
+      }
+      .nav-links.open { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .about-emblem { min-height: 220px; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .practice-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 520px) {
+      .hero { min-height: 560px; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .section { padding: 72px 0; }
+      .art-nav { min-height: 68px; }
+      .nav-links { top: 68px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="art-topline"></div>
+  <header class="art-header">
+    <nav class="art-nav" aria-label="Art portfolio navigation">
+      <a class="brand" href="art-portfolio.html" aria-label="Ankita Taneja home">
+        <strong>ANKITA TANEJA</strong><span>FINE ART & CREATIVE EXPRESSIONS</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">Artist</a>
+        <a href="#gallery">Selected Works</a>
+        <a href="#practice">Art Practice</a>
+        <a href="#contact">Contact</a>
+        <a class="back-link" href="index.html"><i class="fa-solid fa-arrow-left"></i> Professional Profile</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">Independent Artist Portfolio</div>
+        <h1>ANKITA<br>TANEJA</h1>
+        <div class="hero-subtitle">Art that invites a closer look.</div>
+        <p class="hero-copy">
+          An evolving collection of original visual expressions exploring form, texture,
+          ornament, material and the stories held within an image.
+        </p>
+        <a class="gold-button" href="#gallery">Explore Selected Works <i class="fa-solid fa-arrow-down"></i></a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <div class="eyebrow">The Artist</div>
+        <h2>Beyond the Surface</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-emblem">ANKITA TANEJA<small>ORIGINAL ART & MIXED MEDIA</small></div>
+        <div class="about-copy">
+          <h3>A practice shaped by detail, material and imagination.</h3>
+          <p>
+            ANKITA TANEJA is an independent artist developing a personal visual language
+            through figurative, abstract and ornamental art. The practice brings together
+            expressive forms, layered surfaces and carefully considered decorative details.
+          </p>
+          <p>
+            Working with acrylics, oil, texture and modelling paste, metallic pigments,
+            imitation gold leaf, pearls and rhinestones, each work explores the relationship
+            between image, surface and light.
+          </p>
+          <div class="practice-tags">
+            <span>Figurative Art</span><span>Abstract Art</span><span>Ornamental Detail</span>
+            <span>Mixed Media</span><span>Texture & Relief</span><span>Gold Leaf</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gallery-section" id="gallery">
+      <div class="section">
+        <div class="section-heading">
+          <div class="eyebrow">Selected Works</div>
+          <h2>Original Artworks</h2>
+          <p>Artwork photographs and verified details can be added to each gallery space. Replace the image paths and captions with your finished works.</p>
+        </div>
+        <div class="gallery-grid">
+          <article class="art-card">
+            <div class="art-image">
+              <img src="assets/artworks/artwork-01.jpg" alt="Artwork 01" onerror="this.remove()">
+              <div class="art-placeholder"><i class="fa-regular fa-image"></i><strong>Artwork 01</strong><small>Add your artwork photograph</small></div>
+            </div>
+            <div class="art-caption"><h3>Figurative Expression</h3><p>Title, medium and dimensions to be added</p></div>
+          </article>
+          <article class="art-card">
+            <div class="art-image">
+              <img src="assets/artworks/artwork-02.jpg" alt="Artwork 02" onerror="this.remove()">
+              <div class="art-placeholder"><i class="fa-regular fa-image"></i><strong>Artwork 02</strong><small>Add your artwork photograph</small></div>
+            </div>
+            <div class="art-caption"><h3>Botanical & Texture</h3><p>Title, medium and dimensions to be added</p></div>
+          </article>
+          <article class="art-card">
+            <div class="art-image">
+              <img src="assets/artworks/artwork-03.jpg" alt="Artwork 03" onerror="this.remove()">
+              <div class="art-placeholder"><i class="fa-regular fa-image"></i><strong>Artwork 03</strong><small>Add your artwork photograph</small></div>
+            </div>
+            <div class="art-caption"><h3>Ornamental Studies</h3><p>Title, medium and dimensions to be added</p></div>
+          </article>
+          <article class="art-card">
+            <div class="art-image">
+              <img src="assets/artworks/artwork-04.jpg" alt="Artwork 04" onerror="this.remove()">
+              <div class="art-placeholder"><i class="fa-regular fa-image"></i><strong>Artwork 04</strong><small>Add your artwork photograph</small></div>
+            </div>
+            <div class="art-caption"><h3>Mixed-Media Work</h3><p>Title, medium and dimensions to be added</p></div>
+          </article>
+          <article class="art-card">
+            <div class="art-image">
+              <img src="assets/artworks/artwork-05.jpg" alt="Artwork 05" onerror="this.remove()">
+              <div class="art-placeholder"><i class="fa-regular fa-image"></i><strong>Artwork 05</strong><small>Add your artwork photograph</small></div>
+            </div>
+            <div class="art-caption"><h3>Colour & Form</h3><p>Title, medium and dimensions to be added</p></div>
+          </article>
+          <article class="art-card">
+            <div class="art-image">
+              <img src="assets/artworks/artwork-06.jpg" alt="Artwork 06" onerror="this.remove()">
+              <div class="art-placeholder"><i class="fa-regular fa-image"></i><strong>Artwork 06</strong><small>Add your artwork photograph</small></div>
+            </div>
+            <div class="art-caption"><h3>New Explorations</h3><p>Title, medium and dimensions to be added</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="section-heading">
+        <div class="eyebrow">Materials & Methods</div>
+        <h2>The Art Practice</h2>
+        <p>A selection of media and processes used in the development of original works.</p>
+      </div>
+      <div class="practice-grid">
+        <div class="practice-item"><i class="fa-solid fa-palette"></i><h3>Painting</h3><p>Acrylic and oil painting, colour, composition and layered forms.</p></div>
+        <div class="practice-item"><i class="fa-solid fa-mountain"></i><h3>Texture</h3><p>Modelling paste, raised surfaces and dimensional details.</p></div>
+        <div class="practice-item"><i class="fa-solid fa-sun"></i><h3>Metallic Detail</h3><p>Gold leaf, metallic pigments and reflective accents.</p></div>
+        <div class="practice-item"><i class="fa-solid fa-gem"></i><h3>Embellishment</h3><p>Pearls, rhinestones and considered ornamental elements.</p></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="contact-panel">
+        <div class="eyebrow">Connect & Collaborate</div>
+        <h2>Let’s talk about art.</h2>
+        <p>
+          For exhibition opportunities, curatorial enquiries, collaborations or portfolio
+          conversations, please get in touch.
+        </p>
+        <div class="contact-links">
+          <a class="gold-button" href="mailto:ankita@gaiverse.in"><i class="fa-regular fa-envelope"></i> Email the Artist</a>
+          <a class="outline-button" href="https://www.instagram.com/ankita_taneja_10/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i> Instagram</a>
+          <a class="outline-button" href="index.html"><i class="fa-solid fa-user"></i> Professional Profile</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> ANKITA TANEJA · FINE ART & CREATIVE EXPRESSIONS</footer>
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
