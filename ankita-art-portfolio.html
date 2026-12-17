@@ -404,6 +404,61 @@
     background: var(--gold);
     color: #100d08;
 }
+
+    /* For background pattern */
+
+/* Luxury textured carousel background */
+.art-carousel {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #100e0b;
+
+    background-image:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(201, 166, 107, 0.13),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(150, 110, 55, 0.10),
+            transparent 40%
+        ),
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 24px,
+            rgba(201, 166, 107, 0.035) 25px,
+            transparent 26px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 24px,
+            rgba(201, 166, 107, 0.025) 25px,
+            transparent 26px
+        );
+
+    border-top: 1px solid rgba(201, 166, 107, 0.25);
+    border-bottom: 1px solid rgba(201, 166, 107, 0.25);
+}
+
+/* Soft golden glow */
+.art-carousel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at center,
+        rgba(201, 166, 107, 0.09),
+        transparent 70%
+    );
+    pointer-events: none;
+    z-index: -1;
+}
+
 </style>
 </head>
 <body>
@@ -426,7 +481,8 @@
   </header>
 
   <main id="home">
-    <section class="hero" aria-label="Artist introduction">
+    <section class="hero art-carousel" aria-label="Artist introduction">
+    <!-- Existing carousel content -->
       <div class="hero-copy">
         <div class="eyebrow">Original works · Independent artist</div>
         <h1>Discover Art<br>Beyond Boundaries</h1>
