@@ -267,8 +267,7 @@
           <h2>Resin Geode Art</h2>
           <p>Resin & crystal mixed media · Dimensions on enquiry</p>
 
-          <a href="#" class="view-artwork"
-             onclick="openArtwork(event, 'assets/artwork/artwork-01.jpg', 'Resin Geode Art')">
+          <a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-01.jpg" data-artwork-title="Resin Geode Art">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
@@ -278,8 +277,7 @@
             <img src="assets/artwork/artwork-02.jpg" alt="Radha and Krishna in vibrant Indian folk-inspired ornamental detailing" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="missing"><i class="fa-regular fa-image"></i><strong>Artwork photograph coming soon</strong><small>assets/artwork/artwork-02.jpg</small></div>
           </div>
-          <div class="art-meta"><h2>Eternal Divine Love</h2><p>Indian folk-figurative artwork · Medium & dimensions to be confirmed</p><a href="#" class="view-artwork"
-             onclick="openArtwork(event, 'assets/artwork/artwork-02.jpg', 'Eternal Divine Love')">
+          <div class="art-meta"><h2>Eternal Divine Love</h2><p>Indian folk-figurative artwork · Medium & dimensions to be confirmed</p><a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-02.jpg" data-artwork-title="Eternal Divine Love">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a></div>
         </article>
@@ -288,8 +286,7 @@
             <img src="assets/artwork/artwork-03.jpg" alt="Selected original artwork by ANKITA TANEJA" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="missing"><i class="fa-regular fa-image"></i><strong>Artwork photograph coming soon</strong><small>assets/artwork/artwork-03.jpg</small></div>
           </div>
-          <div class="art-meta"><h2>Golden Whispers</h2><p>Original artwork · Details to be added</p><a href="#" class="view-artwork"
-             onclick="openArtwork(event, 'assets/artwork/artwork-03.jpg', 'Golden Whispers')">
+          <div class="art-meta"><h2>Golden Whispers</h2><p>Original artwork · Details to be added</p><a href="#" class="view-artwork" data-artwork-src="assets/artwork/artwork-03.jpg" data-artwork-title="Golden Whispers">
               View Artwork <i class="fa-solid fa-arrow-right"></i>
           </a></div>
         </article>
@@ -358,12 +355,15 @@
     </div>
 </div>
   <script>
-function openArtwork(event, image, title) {
-    event.preventDefault();
-
+function showArtwork(image, title) {
     const modal = document.getElementById("artworkModal");
+    const preview = document.getElementById("popupArtwork");
 
-    document.getElementById("popupArtwork").src = image;
+    preview.onerror = function () {
+        preview.alt = "Unable to load artwork: " + image;
+    };
+    preview.src = image;
+    preview.alt = title;
     document.getElementById("artworkTitle").textContent = title;
 
     modal.classList.add("active");
@@ -371,20 +371,24 @@ function openArtwork(event, image, title) {
 }
 
 function closeArtwork(event) {
-    if (
-        !event ||
-        event.target.id === "artworkModal" ||
-        event.target.classList.contains("artwork-modal-close")
-    ) {
-        document.getElementById("artworkModal").classList.remove("active");
+    const modal = document.getElementById("artworkModal");
+    if (!event || event.target === modal ||
+        event.target.classList.contains("artwork-modal-close")) {
+        modal.classList.remove("active");
         document.body.style.overflow = "";
     }
 }
 
+document.querySelectorAll("[data-artwork-src]").forEach(function (link) {
+    link.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        showArtwork(link.dataset.artworkSrc, link.dataset.artworkTitle);
+    });
+});
+
 document.addEventListener("keydown", function(event) {
-    if (event.key === "Escape") {
-        closeArtwork();
-    }
+    if (event.key === "Escape") closeArtwork();
 });
 </script>
 </body>
