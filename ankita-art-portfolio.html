@@ -346,5 +346,35 @@
 
     </div>
 </div>
+  <script>
+function openArtwork(event, image, title) {
+    event.preventDefault();
+
+    const modal = document.getElementById("artworkModal");
+
+    document.getElementById("popupArtwork").src = image;
+    document.getElementById("artworkTitle").textContent = title;
+
+    modal.classList.add("active");
+    document.body.style.overflow = "hidden";
+}
+
+function closeArtwork(event) {
+    if (
+        !event ||
+        event.target.id === "artworkModal" ||
+        event.target.classList.contains("artwork-modal-close")
+    ) {
+        document.getElementById("artworkModal").classList.remove("active");
+        document.body.style.overflow = "";
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeArtwork();
+    }
+});
+</script>
 </body>
 </html>
