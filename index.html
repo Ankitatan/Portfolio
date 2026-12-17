@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ankita Taneja | Student Profile</title>
+  <title>Ankita Taneja | Professional & Art Portfolio</title>
   
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -96,16 +96,6 @@
     .social-gi { background-color: var(--purple-brand); }
     .social-yt { background-color: #ff0000; }
     .social-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%); }
-
-    /* ==========================================================================
-       04. Top Header & Hero Banner Section
-       ========================================================================== */
-    header {
-      background-color: #08060f;
-      width: 100%;
-      height: 38px;
-      border-bottom: 1px solid var(--border-purple);
-    }
 
     /* ==========================================================================
        04. Top Header & Hero Banner Section
@@ -214,9 +204,6 @@
       margin: 0 6px;
       color: rgba(255, 255, 255, 0.6);
     }
-
-
-  
 
     /* ==========================================================================
        05. Main Directory Profile Card
@@ -429,6 +416,142 @@
 #playIntro:hover {
   background: #a371f7;
 }
+  
+    /* ==========================================================================
+       07. Separate Art Portfolio Navigation (isolated styles)
+       ========================================================================== */
+    .site-section-nav {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 20px;
+      background: #100d19;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+    .site-section-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      border-radius: 999px;
+      color: #eee8dc;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: .2px;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .site-section-nav a:hover,
+    .site-section-nav a:focus-visible {
+      background: rgba(197, 158, 75, .14);
+      border-color: #c9a96e;
+      transform: translateY(-1px);
+      outline: none;
+    }
+    .site-section-nav .art-nav-link {
+      color: #e6c98e;
+      border-color: rgba(201, 169, 110, .72);
+    }
+
+    /* ==========================================================================
+       08. Art Portfolio Homepage Entry (isolated styles)
+       ========================================================================== */
+    .art-entry-section {
+      width: min(1120px, 92%);
+      margin: 0 auto 64px;
+      padding: clamp(24px, 5vw, 46px);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(201, 169, 110, .42);
+      border-radius: 18px;
+      background:
+        radial-gradient(ellipse at 85% 15%, rgba(151, 111, 57, .18), transparent 38%),
+        linear-gradient(135deg, #171512, #0e0d0c 70%);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, .28);
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 28px;
+      align-items: center;
+      cursor: default;
+    }
+    .art-entry-kicker {
+      color: #c9a96e;
+      text-transform: uppercase;
+      letter-spacing: .22em;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .art-entry-section h2 {
+      color: #f5f0e7;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(27px, 4vw, 42px);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+    .art-entry-section p {
+      max-width: 650px;
+      color: #c9c2b7;
+      font-size: 14px;
+      line-height: 1.85;
+      margin-bottom: 22px;
+    }
+    .art-entry-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 19px;
+      border-radius: 3px;
+      background: #c9a96e;
+      color: #17130e;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .art-entry-cta:hover,
+    .art-entry-cta:focus-visible {
+      background: #e0c48d;
+      transform: translateY(-2px);
+      outline: 2px solid #e0c48d;
+      outline-offset: 3px;
+    }
+    .art-entry-mark {
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(201, 169, 110, .35);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(201,169,110,.14), transparent 58%),
+        repeating-linear-gradient(135deg, transparent 0 14px, rgba(201,169,110,.045) 14px 15px);
+      color: #c9a96e;
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: .12em;
+      font-size: 20px;
+    }
+    .art-entry-mark span {
+      display: block;
+      margin-top: 8px;
+      color: #a99d88;
+      font: 10px/1.5 Arial, sans-serif;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    @media (max-width: 700px) {
+      .art-entry-section { grid-template-columns: 1fr; }
+      .art-entry-mark { min-height: 130px; }
+      .site-section-nav { gap: 8px; }
+      .site-section-nav a { padding: 8px 12px; font-size: 12px; }
+    }
+
   </style>
 </head>
 <body>
@@ -504,13 +627,13 @@
   </section>
 
 
-    <!-- Added section navigation: existing profile and portfolio links are preserved. -->
+  <!-- Added section navigation: existing profile and portfolio links are preserved. -->
   <nav class="site-section-nav" aria-label="Website sections">
     <a href="index.html"><i class="fa-solid fa-user"></i> Professional Profile</a>
     <a href="mainpage.html"><i class="fa-solid fa-chart-line"></i> Data Portfolio</a>
     <a class="art-nav-link" href="art-portfolio.html"><i class="fa-solid fa-palette"></i> ANKITA TANEJA · Art Portfolio</a>
   </nav>
-  
+
   <!-- ========================================================================
        03. Main Profile Directory Card
        ======================================================================== -->
@@ -601,16 +724,43 @@
 
   </main>
 
+
+  <!-- New artist entry point. This is separate from the existing professional profile. -->
+  <section class="art-entry-section" aria-labelledby="art-entry-title">
+    <div>
+      <div class="art-entry-kicker">A separate creative identity</div>
+      <h2 id="art-entry-title">AURORA TANEJA<br>Fine Art & Creative Expressions</h2>
+      <p>
+        Explore an independent art portfolio devoted to original figurative, abstract and
+        ornamental works, with an emphasis on texture, layered materials, metallic details
+        and visual storytelling.
+      </p>
+      <a class="art-entry-cta" href="art-portfolio.html">
+        Explore the Art Portfolio <i class="fa-solid fa-arrow-right"></i>
+      </a>
+    </div>
+    <div class="art-entry-mark" aria-hidden="true">
+      AURORA TANEJA
+      <span>Original art · Independent practice</span>
+    </div>
+  </section>
+
   <!-- ========================================================================
        04. Full-Page Click Redirect
        ======================================================================== -->
   
 <script>
   document.addEventListener("click", function (event) {
-    if (event.target.closest("a, button, audio")) {
+    if (event.target.closest("a, button, audio, input, textarea, select, label")) {
       return;
     }
 
+    // The newly added art navigation and entry panel are independent destinations.
+    if (event.target.closest(".site-section-nav, .art-entry-section")) {
+      return;
+    }
+
+    // Preserve the original full-page click-through to the existing portfolio.
     window.location.href = "mainpage.html";
   });
 </script>
