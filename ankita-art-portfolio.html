@@ -384,33 +384,8 @@
 
 /* ART CAROUSEL BACKGROUND PATTERN */
 /* ART CAROUSEL — SUBTLE DAMASK OVERLAY */
-.featured.art-carousel {
-    position: relative;
-    isolation: isolate;
-    background: #090806;
-    overflow: hidden;
-}
 
-/* Decorative pattern */
-.featured.art-carousel::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background-image:
-        url("assets/artwork/art-carousel-pattern.png");
-
-    background-position: center;
-    background-size: cover;
-    background-repeat: repeat;
-
-    opacity: 0.12;
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Keep artwork and text above the pattern */
-/* ART CAROUSEL BACKGROUND */
+/* ART CAROUSEL BACKGROUND PATTERN */
 .featured.art-carousel {
     position: relative;
     isolation: isolate;
@@ -418,27 +393,24 @@
     overflow: hidden;
 }
 
-/* Decorative pattern overlay */
 .featured.art-carousel::before {
     content: "";
     position: absolute;
     inset: 0;
-
     background-image: url("/assets/artwork/art-carousel-pattern.png");
-    background-position: center center;
+    background-position: center;
     background-size: 320px 320px;
     background-repeat: repeat;
-
-    opacity: 0.22;
+    opacity: 0.25;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
 
-/* Keep carousel content visible */
 .featured.art-carousel > * {
     position: relative;
     z-index: 1;
 }
+
 
     
 </style>
