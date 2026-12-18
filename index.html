@@ -747,6 +747,178 @@
     }
 }
 
+/* ============================================
+   GAIVERSE — DUAL IDENTITY 3D COIN FLIP
+============================================ */
+
+.art-entry-stage {
+    position: relative;
+    isolation: isolate;
+    width: min(1120px, 92%);
+    margin: 0 auto 64px;
+    perspective: 1400px;
+}
+
+/* Main brown container */
+.art-entry-stage .art-entry-section {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin: 0;
+    overflow: visible;
+}
+
+/* Decorative flip cards */
+.art-entry-stage .flip-card {
+    position: absolute;
+    top: 12%;
+    height: 76%;
+    width: 29%;
+    z-index: 1;
+    pointer-events: none;
+    perspective: 1200px;
+
+    transition: transform 0.7s ease;
+}
+
+.art-entry-stage .flip-left {
+    left: 0;
+    transform: translateX(0);
+}
+
+.art-entry-stage .flip-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+/* Inner 3D rotation */
+.art-entry-stage .flip-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    transform-style: preserve-3d;
+
+    transition:
+        transform 1s cubic-bezier(.2,.7,.2,1);
+}
+
+/* Card faces */
+.art-entry-stage .flip-front,
+.art-entry-stage .flip-back {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.25);
+
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
+    font-family: Georgia, serif;
+    letter-spacing: .2em;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Purple identity */
+.art-entry-stage .purple-face {
+    background:
+        radial-gradient(
+            circle at 35% 30%,
+            rgba(192,132,252,.65),
+            transparent 65%
+        ),
+        linear-gradient(145deg,#713bb0,#251331);
+
+    color: #f2ddff;
+
+    box-shadow:
+        0 0 35px rgba(151,83,225,.45),
+        inset 0 0 25px rgba(255,255,255,.08);
+}
+
+/* Brown identity */
+.art-entry-stage .brown-face {
+    background:
+        radial-gradient(
+            circle at 65% 30%,
+            rgba(226,184,117,.45),
+            transparent 65%
+        ),
+        linear-gradient(145deg,#79502c,#28180e);
+
+    color: #f5d8a2;
+
+    box-shadow:
+        0 0 35px rgba(181,119,53,.45),
+        inset 0 0 25px rgba(255,255,255,.08);
+}
+
+/* Reverse faces */
+.art-entry-stage .flip-left .flip-back,
+.art-entry-stage .flip-right .flip-back {
+    transform: rotateY(180deg);
+}
+
+/* Reveal the cards on hover */
+.art-entry-stage:hover .flip-left {
+    transform: translateX(-68%);
+}
+
+.art-entry-stage:hover .flip-right {
+    transform: translateX(68%);
+}
+
+/* Actual coin flip */
+.art-entry-stage:hover .flip-left .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.art-entry-stage:hover .flip-right .flip-inner {
+    transform: rotateY(-180deg);
+}
+
+/* Keyboard accessibility */
+.art-entry-stage:focus-within .flip-left {
+    transform: translateX(-68%);
+}
+
+.art-entry-stage:focus-within .flip-right {
+    transform: translateX(68%);
+}
+
+.art-entry-stage:focus-within .flip-inner {
+    transform: rotateY(180deg);
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .art-entry-stage .flip-card {
+        width: 22%;
+        height: 55%;
+        top: 22%;
+    }
+
+    .art-entry-stage:hover .flip-left {
+        transform: translateX(-35%);
+    }
+
+    .art-entry-stage:hover .flip-right {
+        transform: translateX(35%);
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .art-entry-stage *,
+    .art-entry-stage {
+        transition: none !important;
+    }
+}
+
   </style>
 </head>
 <body>
