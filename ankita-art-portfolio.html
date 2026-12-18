@@ -410,31 +410,34 @@
 }
 
 /* Keep artwork and text above the pattern */
+/* ART CAROUSEL BACKGROUND */
+.featured.art-carousel {
+    position: relative;
+    isolation: isolate;
+    background-color: #090806;
+    overflow: hidden;
+}
+
+/* Decorative pattern overlay */
+.featured.art-carousel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image: url("/assets/artwork/art-carousel-pattern.png");
+    background-position: center center;
+    background-size: 320px 320px;
+    background-repeat: repeat;
+
+    opacity: 0.22;
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* Keep carousel content visible */
 .featured.art-carousel > * {
     position: relative;
     z-index: 1;
-}
-    /*Footer*/
-    .footer-links a.footer-email-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    height: 42px;
-    min-width: 88px;
-    padding: 0 18px;
-    margin: 0;
-    color: var(--gold2);
-    border: 1px solid var(--gold);
-    border-radius: 2px;
-    line-height: 1;
-    vertical-align: middle;
-    box-sizing: border-box;
-    transition: background .2s ease, color .2s ease;
-}
-
-.footer-links a.footer-email-link:hover {
-    background: var(--gold);
-    color: #100d08;
 }
 
     
