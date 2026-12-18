@@ -383,60 +383,53 @@
 }
 
 /* ART CAROUSEL BACKGROUND PATTERN */
-/* For background pattern */
 
-/* Luxury textured carousel background */
-.art-carousel {
+/* NATURAL LUXURY CRISS-CROSS BACKGROUND */
+
+.featured.art-carousel {
     position: relative;
     isolation: isolate;
+    background-color: #100d09;
     overflow: hidden;
-
-    background-color: #100e0b;
-
-    background-image:
-        radial-gradient(
-            circle at 20% 30%,
-            rgba(201, 166, 107, 0.13),
-            transparent 35%
-        ),
-        radial-gradient(
-            circle at 80% 70%,
-            rgba(150, 110, 55, 0.10),
-            transparent 40%
-        ),
-        repeating-linear-gradient(
-            45deg,
-            transparent 0px,
-            transparent 24px,
-            rgba(201, 166, 107, 0.035) 25px,
-            transparent 26px
-        ),
-        repeating-linear-gradient(
-            -45deg,
-            transparent 0px,
-            transparent 24px,
-            rgba(201, 166, 107, 0.025) 25px,
-            transparent 26px
-        );
-
-    border-top: 1px solid rgba(201, 166, 107, 0.25);
-    border-bottom: 1px solid rgba(201, 166, 107, 0.25);
 }
 
-/* Soft golden glow */
-.art-carousel::before {
+/* CSS woven texture */
+.featured.art-carousel::before {
     content: "";
     position: absolute;
     inset: 0;
-    background: radial-gradient(
-        ellipse at center,
-        rgba(201, 166, 107, 0.09),
-        transparent 70%
-    );
+
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            rgba(198, 161, 91, 0.10) 0px,
+            rgba(198, 161, 91, 0.10) 1px,
+            transparent 1px,
+            transparent 9px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(198, 161, 91, 0.08) 0px,
+            rgba(198, 161, 91, 0.08) 1px,
+            transparent 1px,
+            transparent 9px
+        ),
+        radial-gradient(
+            ellipse at center,
+            rgba(160, 125, 75, 0.08),
+            transparent 75%
+        );
+
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
-  
+
+/* Keep carousel content above texture */
+.featured.art-carousel > * {
+    position: relative;
+    z-index: 1;
+}
+ 
 </style>
 </head>
 <body>
