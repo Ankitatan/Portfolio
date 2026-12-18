@@ -552,6 +552,40 @@
       .site-section-nav a { padding: 8px 12px; font-size: 12px; }
     }
 
+/* ANKITA TANEJA ATELIER — HERO LOGO */
+
+.hero-brand-image {
+    width: 100%;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #090806;
+    padding: 20px;
+}
+
+.hero-brand-image img {
+    display: block;
+    width: 100%;
+    max-width: 650px;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .hero-brand-image {
+        min-height: 260px;
+        padding: 12px;
+    }
+
+    .hero-brand-image img {
+        max-width: 100%;
+    }
+}
+
   </style>
 </head>
 <body>
@@ -739,10 +773,14 @@
         Explore the Art Portfolio <i class="fa-solid fa-arrow-right"></i>
       </a>
     </div>
-    <div class="art-entry-mark" aria-hidden="true">
-      ANKITA TANEJA
-      <span>Original art · Independent practice</span>
+    
+    <div class="hero-brand-image">
+      <img
+        src="assets/artwork/AT.webp"
+        alt="ANKITA TANEJA Atelier — Artist Logo"
+      >
     </div>
+
   </section>
 
   <!-- ========================================================================
