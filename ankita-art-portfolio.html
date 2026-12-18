@@ -391,6 +391,11 @@
    PREMIUM ART CAROUSEL BACKGROUND
 ========================================= */
 
+
+/* =====================================
+   GAIVERSE — ENHANCED LUXURY TEXTURE
+===================================== */
+
 .featured.art-carousel {
     position: relative;
     isolation: isolate;
@@ -399,18 +404,18 @@
     background:
         radial-gradient(
             ellipse at 50% 0%,
-            rgba(150, 112, 58, 0.16),
-            transparent 55%
+            #40301c 0%,
+            transparent 65%
         ),
         linear-gradient(
             135deg,
-            #17130e 0%,
-            #0c0a08 45%,
-            #17120c 100%
+            #211a12,
+            #100d09 50%,
+            #241a10
         );
 }
 
-/* Layer 1 — Fine woven criss-cross texture */
+/* Clearly visible woven criss-cross pattern */
 .featured.art-carousel::before {
     content: "";
     position: absolute;
@@ -421,23 +426,23 @@
     background-image:
         repeating-linear-gradient(
             45deg,
-            rgba(211, 177, 117, 0.075) 0px,
-            rgba(211, 177, 117, 0.075) 1px,
-            transparent 1px,
-            transparent 12px
+            rgba(218, 179, 111, 0.24) 0px,
+            rgba(218, 179, 111, 0.24) 1.5px,
+            transparent 1.5px,
+            transparent 9px
         ),
         repeating-linear-gradient(
             -45deg,
-            rgba(211, 177, 117, 0.055) 0px,
-            rgba(211, 177, 117, 0.055) 1px,
-            transparent 1px,
-            transparent 12px
+            rgba(218, 179, 111, 0.18) 0px,
+            rgba(218, 179, 111, 0.18) 1.5px,
+            transparent 1.5px,
+            transparent 9px
         );
 
-    opacity: 0.8;
+    opacity: 1;
 }
 
-/* Layer 2 — Champagne ambient lighting */
+/* Rich bronze illumination */
 .featured.art-carousel::after {
     content: "";
     position: absolute;
@@ -447,42 +452,32 @@
 
     background:
         radial-gradient(
-            ellipse at 12% 35%,
-            rgba(184, 139, 76, 0.13),
-            transparent 35%
+            ellipse at 15% 20%,
+            rgba(190, 139, 72, 0.20),
+            transparent 40%
         ),
         radial-gradient(
-            ellipse at 88% 75%,
-            rgba(184, 139, 76, 0.10),
-            transparent 38%
-        ),
-        linear-gradient(
-            90deg,
-            rgba(0, 0, 0, 0.20),
-            transparent 25%,
-            transparent 75%,
-            rgba(0, 0, 0, 0.20)
+            ellipse at 85% 80%,
+            rgba(190, 139, 72, 0.18),
+            transparent 42%
         );
-
-    opacity: 0.9;
 }
 
-/* Keep all carousel content above background */
+/* Content above background */
 .featured.art-carousel > * {
     position: relative;
     z-index: 1;
 }
 
-/* Premium card presentation */
+/* Luxury artwork frames */
 .featured.art-carousel .art-img {
     background: #100d09;
-    border: 1px solid rgba(201, 166, 107, 0.65);
+    border: 1px solid #b8955c;
     box-shadow:
-        0 8px 28px rgba(0, 0, 0, 0.35),
-        0 0 14px rgba(201, 166, 107, 0.06);
+        0 8px 28px rgba(0, 0, 0, 0.45),
+        0 0 12px rgba(201, 166, 107, 0.12);
 }
 
- 
 </style>
 </head>
 <body>
