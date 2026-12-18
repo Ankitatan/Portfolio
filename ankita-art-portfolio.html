@@ -400,6 +400,11 @@
    GAIVERSE — CHAMPAGNE WOVEN SILK BACKGROUND
 ========================================== */
 
+
+/* =====================================
+   GAIVERSE — ENHANCED LUXURY TEXTURE
+===================================== */
+
 .featured.art-carousel {
     position: relative;
     isolation: isolate;
@@ -408,18 +413,18 @@
     background:
         radial-gradient(
             ellipse at 50% 0%,
-            rgba(150, 108, 53, 0.20),
+            #40301c 0%,
             transparent 65%
         ),
         linear-gradient(
             135deg,
-            #21190f 0%,
-            #120e09 48%,
-            #1d160e 100%
+            #211a12,
+            #100d09 50%,
+            #241a10
         );
 }
 
-/* Fine woven champagne texture */
+/* Clearly visible woven criss-cross pattern */
 .featured.art-carousel::before {
     content: "";
     position: absolute;
@@ -430,23 +435,23 @@
     background-image:
         repeating-linear-gradient(
             45deg,
-            rgba(207, 171, 112, 0.14) 0px,
-            rgba(207, 171, 112, 0.14) 1px,
-            transparent 1px,
-            transparent 15px
+            rgba(218, 179, 111, 0.24) 0px,
+            rgba(218, 179, 111, 0.24) 1.5px,
+            transparent 1.5px,
+            transparent 9px
         ),
         repeating-linear-gradient(
             -45deg,
-            rgba(207, 171, 112, 0.10) 0px,
-            rgba(207, 171, 112, 0.10) 1px,
-            transparent 1px,
-            transparent 15px
+            rgba(218, 179, 111, 0.18) 0px,
+            rgba(218, 179, 111, 0.18) 1.5px,
+            transparent 1.5px,
+            transparent 9px
         );
 
-    background-blend-mode: screen;
+    opacity: 1;
 }
 
-/* Soft metallic ambient glow */
+/* Rich bronze illumination */
 .featured.art-carousel::after {
     content: "";
     position: absolute;
@@ -456,39 +461,31 @@
 
     background:
         radial-gradient(
-            ellipse at 12% 45%,
-            rgba(192, 143, 75, 0.12),
-            transparent 38%
+            ellipse at 15% 20%,
+            rgba(190, 139, 72, 0.20),
+            transparent 40%
         ),
         radial-gradient(
-            ellipse at 90% 50%,
-            rgba(192, 143, 75, 0.10),
-            transparent 38%
-        ),
-        linear-gradient(
-            180deg,
-            rgba(255, 224, 170, 0.035),
-            transparent 45%,
-            rgba(0, 0, 0, 0.15)
+            ellipse at 85% 80%,
+            rgba(190, 139, 72, 0.18),
+            transparent 42%
         );
 }
 
-/* Keep content above the background */
+/* Content above background */
 .featured.art-carousel > * {
     position: relative;
     z-index: 1;
 }
 
-/* Artwork frames */
+/* Luxury artwork frames */
 .featured.art-carousel .art-img {
     background: #100d09;
-    border: 1px solid rgba(201, 166, 107, 0.75);
-
+    border: 1px solid #b8955c;
     box-shadow:
-        0 10px 30px rgba(0, 0, 0, 0.38),
-        0 0 12px rgba(201, 166, 107, 0.08);
+        0 8px 28px rgba(0, 0, 0, 0.45),
+        0 0 12px rgba(201, 166, 107, 0.12);
 }
-
 
 </style>
 </head>
