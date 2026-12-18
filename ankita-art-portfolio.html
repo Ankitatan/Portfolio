@@ -383,11 +383,22 @@
 }
 
 /* ART CAROUSEL BACKGROUND PATTERN */
-.featured.art-carousel {
+    .featured.art-carousel {
     position: relative;
+    isolation: isolate;
+    background: #090806;
+}
+
+.featured.art-carousel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     background:
-        linear-gradient(rgba(9, 8, 6, 0.35), rgba(9, 8, 6, 0.35)),
-        url("assets/artwork/art-carousel-pattern.png") center center / cover no-repeat;
+        url("assets/artwork/art-carousel-pattern.png")
+        center / cover no-repeat;
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: -1;
 }
 
     /*Footer*/
