@@ -383,24 +383,37 @@
 }
 
 /* ART CAROUSEL BACKGROUND PATTERN */
-    .featured.art-carousel {
+/* ART CAROUSEL — SUBTLE DAMASK OVERLAY */
+.featured.art-carousel {
     position: relative;
     isolation: isolate;
     background: #090806;
+    overflow: hidden;
 }
 
+/* Decorative pattern */
 .featured.art-carousel::before {
     content: "";
     position: absolute;
     inset: 0;
-    background:
-        url("assets/artwork/art-carousel-pattern.png")
-        center / cover no-repeat;
+
+    background-image:
+        url("assets/artwork/art-carousel-pattern.png");
+
+    background-position: center;
+    background-size: cover;
+    background-repeat: repeat;
+
     opacity: 0.12;
     pointer-events: none;
-    z-index: -1;
+    z-index: 0;
 }
 
+/* Keep artwork and text above the pattern */
+.featured.art-carousel > * {
+    position: relative;
+    z-index: 1;
+}
     /*Footer*/
     .footer-links a.footer-email-link {
     display: inline-flex;
