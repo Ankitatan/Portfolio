@@ -586,6 +586,77 @@
     }
 }
 
+/* =====================================
+   LUXURY BRONZE HOVER GLOW
+   ANKITA TANEJA ART IDENTITY CONTAINER
+===================================== */
+
+.art-identity-container {
+    position: relative;
+    isolation: isolate;
+    z-index: 0;
+    border-radius: 24px;
+
+    transition:
+        border-color 0.4s ease,
+        box-shadow 0.4s ease,
+        transform 0.4s ease;
+}
+
+/* Glow stays behind the container */
+.art-identity-container::before {
+    content: "";
+    position: absolute;
+
+    inset: -18px;
+    border-radius: 32px;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(174, 119, 49, 0.42) 0%,
+            rgba(133, 84, 31, 0.28) 38%,
+            rgba(133, 84, 31, 0.10) 65%,
+            transparent 82%
+        );
+
+    filter: blur(24px);
+    opacity: 0;
+
+    z-index: -1;
+    pointer-events: none;
+
+    transition: opacity 0.45s ease;
+}
+
+/* Hover effect */
+.art-identity-container:hover::before {
+    opacity: 1;
+}
+
+.art-identity-container:hover {
+    border-color: rgba(202, 161, 91, 0.75);
+
+    box-shadow:
+        0 0 22px rgba(166, 111, 46, 0.18),
+        0 0 55px rgba(166, 111, 46, 0.12);
+
+    transform: translateY(-3px);
+}
+
+/* Keyboard accessibility */
+.art-identity-container:focus-within::before {
+    opacity: 1;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .art-identity-container,
+    .art-identity-container::before {
+        transition: none;
+    }
+}
+
   </style>
 </head>
 <body>
@@ -760,7 +831,7 @@
 
 
   <!-- New artist entry point. This is separate from the existing professional profile. -->
-  <section class="art-entry-section" aria-labelledby="art-entry-title">
+  <section class="art-entry-section art-identity-container"" aria-labelledby="art-entry-title">
     <div>
       <div class="art-entry-kicker">A separate creative identity</div>
       <h2 id="art-entry-title">ANKITA TANEJA<br>Fine Art & Creative Expressions</h2>
