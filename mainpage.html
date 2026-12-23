@@ -35,6 +35,39 @@
     "knowsAbout": ["Data Analytics", "Data Science", "Python", "SQL", "Power BI", "Machine Learning", "Data Visualization", "Business Analytics"]
   }
   </script>
+
+  <head>
+    <style>
+        .timeline-scroll {
+            max-height: 550px;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 15px;
+            scroll-behavior: smooth;
+            scrollbar-width: thin;
+            scrollbar-color: #c9a66b #12100d;
+        }
+
+        .timeline-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .timeline-scroll::-webkit-scrollbar-track {
+            background: #12100d;
+        }
+
+        .timeline-scroll::-webkit-scrollbar-thumb {
+            background: #c9a66b;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline-scroll {
+                max-height: 450px;
+            }
+        }
+    </style>
+</head>
 </head>
 
 <body>
@@ -290,9 +323,17 @@
         </div>
 
         <!-- Right Column: Career Timeline -->
-        <div class="timeline">
-          <div class="timeline-item">
+        <div class="timeline-scroll">
+  <div class="timeline">
+    <div class="timeline">
+          
+      
+      <div class="timeline-item">
             <span class="date">2025 — 2026</span>
+             <div>
+              <h3>Data Analyst Intern* · Unified Mentor Pvt Ltd</h3>
+              <p>Currently working on analytical projects </p>
+            </div>
             <div>
               <h3>Data Analyst Intern · NextHikes</h3>
               <p>Worked on analytical projects including retail sales forecasting, data preparation, modelling, and presentation of insights.</p>
@@ -333,6 +374,9 @@
               <p>Early professional experience in software development and technical implementation.</p>
             </div>
           </div>
+
+    </div>
+  </div>
         </div>
       </div>
     </section>
