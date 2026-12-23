@@ -19,6 +19,45 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css">
+
+<style>
+    /* Timeline scroll container */
+    .timeline-scroll {
+        max-height: 550px;
+        overflow-y: auto;
+        overflow-x: hidden;
+        padding-right: 15px;
+        scroll-behavior: smooth;
+        scrollbar-width: thin;
+        scrollbar-color: #c9a66b #12100d;
+    }
+
+    /* Chrome, Edge and Safari */
+    .timeline-scroll::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .timeline-scroll::-webkit-scrollbar-track {
+        background: #12100d;
+        border-radius: 10px;
+    }
+
+    .timeline-scroll::-webkit-scrollbar-thumb {
+        background: #c9a66b;
+        border-radius: 10px;
+    }
+
+    .timeline-scroll::-webkit-scrollbar-thumb:hover {
+        background: #e7c995;
+    }
+
+    @media (max-width: 768px) {
+        .timeline-scroll {
+            max-height: 450px;
+        }
+    }
+</style>
 
   <script type="application/ld+json">
   {
@@ -36,38 +75,7 @@
   }
   </script>
 
-  <head>
-    <style>
-        .timeline-scroll {
-            max-height: 550px;
-            overflow-y: auto;
-            overflow-x: hidden;
-            padding-right: 15px;
-            scroll-behavior: smooth;
-            scrollbar-width: thin;
-            scrollbar-color: #c9a66b #12100d;
-        }
-
-        .timeline-scroll::-webkit-scrollbar {
-            width: 5px;
-        }
-
-        .timeline-scroll::-webkit-scrollbar-track {
-            background: #12100d;
-        }
-
-        .timeline-scroll::-webkit-scrollbar-thumb {
-            background: #c9a66b;
-            border-radius: 10px;
-        }
-
-        @media (max-width: 768px) {
-            .timeline-scroll {
-                max-height: 450px;
-            }
-        }
-    </style>
-</head>
+  
 </head>
 
 <body>
